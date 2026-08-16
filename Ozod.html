@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To'y Taklifnomasi — Ozod & Malika</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #04140e;
+            --emerald-gradient: radial-gradient(circle at 50% 30%, #0a3a2a 0%, #062319 60%, #020d0a 100%);
+            --gold: #dfba61;
+            --gold-light: #f9e7b9;
+            --gold-gradient: linear-gradient(135deg, #bf953f 0%, #fcf6ba 25%, #b38728 50%, #fbf5b7 75%, #aa771c 100%);
+            --ivory: #f4f8f6;
+            --ivory-dim: rgba(244, 248, 246, 0.75);
+            --glass-bg: rgba(6, 35, 25, 0.75);
+            --glass-border: rgba(223, 186, 97, 0.35);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--bg-dark);
+            background-image: var(--emerald-gradient);
+            background-attachment: fixed;
+            color: var(--ivory);
+            font-family: 'Montserrat', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Particles Background */
+        #particles-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* 1. Kirish Ekrani */
+        .welcome-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bg-dark);
+            background-image: var(--emerald-gradient);
+            z-index: 999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 1s ease, visibility 1s ease;
+        }
+
+        .welcome-overlay.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .envelope-box {
+            text-align: center;
+            padding: 30px;
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 0 30px rgba(223, 186, 97, 0.25);
+            animation: pulseGlow 3s infinite;
+        }
+
+        .open-btn {
+            margin-top: 20px;
+            cursor: pointer;
+            animation: bounce 2s infinite;
+        }
+
+        /* Musiqa Pleyeri Control */
+        .music-control {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 100;
+            background: rgba(6, 35, 25, 0.85);
+            border: 1px solid var(--gold);
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            box-shadow: 0 0 15px rgba(223, 186, 97, 0.3);
+            backdrop-filter: blur(5px);
+            transition: all 0.3s ease;
+        }
+
+        .music-control:hover {
+            transform: scale(1.1);
+        }
+
+        .music-icon {
+            width: 20px;
+            height: 20px;
+            fill: var(--gold);
+        }
+
+        .music-control.playing .music-icon {
+            animation: spin 4s linear infinite;
+        }
+
+        /* Asosiy Karta */
+        .card {
+            position: relative;
+            z-index: 2;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-radius: 24px;
+            padding: 50px 35px;
+            max-width: 520px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.9), 0 0 40px rgba(10, 58, 42, 0.8);
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .card.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 14px; left: 14px; right: 14px; bottom: 14px;
+            border: 1px solid rgba(223, 186, 97, 0.25);
+            border-radius: 16px;
+            pointer-events: none;
+        }
+
+        .monogram {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.8rem;
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 6px;
+            margin-bottom: 5px;
+            display: inline-block;
+            animation: pulseGlow 3s ease-in-out infinite;
+        }
+
+        h1 {
+            font-family: 'Cormorant Garamond', serif;
+            color: var(--gold-light);
+            font-size: 1.5rem;
+            font-weight: 400;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        .divider {
+            height: 1px;
+            width: 100px;
+            background: var(--gold-gradient);
+            margin: 0 auto 25px auto;
+            position: relative;
+        }
+
+        .divider::after {
+            content: '◆';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: var(--gold);
+            font-size: 10px;
+            background: #062319;
+            padding: 0 6px;
+        }
+
+        p.intro {
+            color: var(--ivory-dim);
+            font-size: 0.98rem;
+            font-weight: 300;
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+
+        .names {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3.2rem;
+            font-style: italic;
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 15px 0;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .details-box {
+            border-top: 1px dashed rgba(223, 186, 97, 0.3);
+            border-bottom: 1px dashed rgba(223, 186, 97, 0.3);
+            padding: 22px 0;
+            margin: 25px 0;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 8px;
+        }
+
+        .date {
+            font-size: 1.15rem;
+            letter-spacing: 1px;
+            color: var(--ivory);
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .location {
+            font-size: 0.95rem;
+            color: var(--gold-light);
+            font-weight: 300;
+        }
+
+        /* Countdown Timer */
+        .timer-title {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--gold);
+            margin-bottom: 15px;
+        }
+
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        .time-block {
+            background: rgba(4, 20, 14, 0.7);
+            padding: 12px 8px;
+            border-radius: 12px;
+            min-width: 68px;
+            border: 1px solid rgba(223, 186, 97, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .time-block:hover {
+            transform: translateY(-3px);
+            border-color: var(--gold);
+        }
+
+        .time-block span {
+            display: block;
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--ivory);
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .time-block label {
+            font-size: 0.6rem;
+            text-transform: uppercase;
+            color: var(--gold-light);
+            letter-spacing: 1px;
+        }
+
+        /* RSVP Form */
+        .rsvp-section {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(223, 186, 97, 0.2);
+        }
+
+        .rsvp-title {
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--gold-light);
+            margin-bottom: 15px;
+        }
+
+        .rsvp-form {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .rsvp-input {
+            background: rgba(4, 20, 14, 0.8);
+            border: 1px solid var(--glass-border);
+            padding: 12px 15px;
+            border-radius: 20px;
+            color: #fff;
+            font-size: 0.9rem;
+            outline: none;
+            text-align: center;
+        }
+
+        .rsvp-input:focus {
+            border-color: var(--gold);
+        }
+
+        /* Buttons */
+        .btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--gold-gradient);
+            color: #04140e;
+            padding: 14px 28px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: all 0.4s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--gold-light);
+            border: 1px solid var(--gold);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(223, 186, 97, 0.4);
+        }
+
+        .btn-outline:hover {
+            background: rgba(223, 186, 97, 0.12);
+        }
+
+        /* Animations */
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { filter: drop-shadow(0 0 2px rgba(223, 186, 97, 0.3)); }
+            50% { filter: drop-shadow(0 0 10px rgba(223, 186, 97, 0.7)); }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+
+        @media (max-width: 480px) {
+            .card { padding: 40px 20px; }
+            .names { font-size: 2.5rem; }
+            .countdown { gap: 6px; }
+            .time-block { min-width: 54px; padding: 8px 4px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Particle Overlay Background -->
+    <canvas id="particles-canvas"></canvas>
+
+    <!-- 1. Kirish Ekrani -->
+    <div class="welcome-overlay" id="welcomeOverlay">
+        <div class="envelope-box">
+            <div class="monogram">O & M</div>
+            <h1>To'y Taklifnomasi</h1>
+            <p style="color: var(--ivory-dim); font-size: 0.9rem; margin-top: 10px;">Maxsus taklifnomani ochish uchun bosing</p>
+            <button class="btn open-btn" id="openCardBtn">Taklifnomani Ochish</button>
+        </div>
+    </div>
+
+    <!-- Musiqa Controls -->
+    <div class="music-control" id="musicToggle" title="Musiqani yoqish/o'chirish">
+        <svg class="music-icon" viewBox="0 0 24 24">
+            <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
+        </svg>
+    </div>
+
+    <audio id="bgMusic" loop preload="auto">
+        <source src="https://assets.mixkit.co/music/preview/mixkit-romantic-marriage-488.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Asosiy Taklifnoma Karta -->
+    <div class="card" id="mainCard">
+        <div class="monogram">O & M</div>
+        <h1>Taklifnoma</h1>
+        <div class="divider"></div>
+        
+        <p class="intro">
+            Qalblarimiz birlashayotgan ushbu qutlug' kunda sizni baxtli kunimiz shohidi bo'lishga taklif etamiz!
+        </p>
+        
+        <div class="names">Ozod & Malika</div>
+
+        <div class="details-box">
+            <div class="date">25-Avgust, 2026-yil — 18:00</div>
+            <div class="location">"Versal" Restorani, Toshkent shahri</div>
+        </div>
+
+        <div class="timer-title">Tantanagacha qoldi:</div>
+        <div class="countdown">
+            <div class="time-block"><span id="days">00</span><label>Kun</label></div>
+            <div class="time-block"><span id="hours">00</span><label>Soat</label></div>
+            <div class="time-block"><span id="minutes">00</span><label>Daqiqa</label></div>
+            <div class="time-block"><span id="seconds">00</span><label>Soniya</label></div>
+        </div>
+
+        <!-- RSVP Formasi -->
+        <div class="rsvp-section">
+            <div class="rsvp-title">Tashrifingizni tasdiqlang</div>
+            <form class="rsvp-form" onsubmit="submitRSVP(event)">
+                <input type="text" class="rsvp-input" placeholder="Ismingiz va Familiyangiz" required>
+                <button type="submit" class="btn">Tashrif buyuraman</button>
+            </form>
+        </div>
+
+        <div class="btn-group">
+            <a href="https://maps.google.com" target="_blank" class="btn btn-outline">Xaritada Ko'rish</a>
+            <a href="https://calendar.google.com" target="_blank" class="btn btn-outline">Kalendarga qo'shish</a>
+        </div>
+    </div>
+
+    <script>
+        // Particles Animation
+        const canvas = document.getElementById('particles-canvas');
+        const ctx = canvas.getContext('2d');
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        const particles = [];
+        for (let i = 0; i < 45; i++) {
+            particles.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                size: Math.random() * 2 + 0.5,
+                speedY: -(Math.random() * 0.5 + 0.2),
+                speedX: (Math.random() - 0.5) * 0.3,
+                opacity: Math.random() * 0.6 + 0.2
+            });
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.y += p.speedY;
+                p.x += p.speedX;
+                if (p.y < 0) {
+                    p.y = canvas.height;
+                    p.x = Math.random() * canvas.width;
+                }
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(223, 186, 97, ${p.opacity})`;
+                ctx.fill();
+            });
+            requestAnimationFrame(animateParticles);
+        }
+        animateParticles();
+
+        // Countdown Logic
+        const targetDate = new Date('August 25, 2026 18:00:00').getTime();
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const diff = targetDate - now;
+
+            if (diff > 0) {
+                document.getElementById('days').innerText = String(Math.floor(diff / (1000 * 60 * 60 * 24))).padStart(2, '0');
+                document.getElementById('hours').innerText = String(Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60))).padStart(2, '0');
+                document.getElementById('minutes').innerText = String(Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60))).padStart(2, '0');
+                document.getElementById('seconds').innerText = String(Math.floor((diff % (1000 * 60)) / 1000)).padStart(2, '0');
+            }
+        }
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // Music & Opening Logic
+        const openCardBtn = document.getElementById('openCardBtn');
+        const welcomeOverlay = document.getElementById('welcomeOverlay');
+        const mainCard = document.getElementById('mainCard');
+        const bgMusic = document.getElementById('bgMusic');
+        const musicToggle = document.getElementById('musicToggle');
+        let isPlaying = false;
+
+        openCardBtn.addEventListener('click', () => {
+            welcomeOverlay.classList.add('hidden');
+            mainCard.classList.add('show');
+            
+            bgMusic.play().then(() => {
+                isPlaying = true;
+                musicToggle.classList.add('playing');
+            }).catch(err => console.log("Audio play failed:", err));
+        });
+
+        musicToggle.addEventListener('click', () => {
+            if (isPlaying) {
+                bgMusic.pause();
+                musicToggle.classList.remove('playing');
+                isPlaying = false;
+            } else {
+                bgMusic.play();
+                musicToggle.classList.add('playing');
+                isPlaying = true;
+            }
+        });
+
+        function submitRSVP(e) {
+            e.preventDefault();
+            alert("Rahmat! Tashrifingiz muvaffaqiyatli tasdiqlandi.");
+        }
+    </script>
+</body>
+</html>
