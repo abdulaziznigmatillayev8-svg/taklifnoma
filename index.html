@@ -10,14 +10,14 @@
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
     <style>
         :root {
-            --bg-dark: #2b0408;
-            --ruby-gradient: radial-gradient(circle at 50% 30%, #5c0a13 0%, #3a050b 60%, #1a0204 100%);
+            --bg-dark: #041f14;
+            --ruby-gradient: radial-gradient(circle at 50% 30%, #0a3a27 0%, #052619 60%, #02120b 100%);
             --gold: #f3ce72;
             --gold-light: #fdf2d0;
             --gold-gradient: linear-gradient(135deg, #bf953f 0%, #fcf6ba 25%, #b38728 50%, #fbf5b7 75%, #aa771c 100%);
             --ivory: #fff8f0;
             --ivory-dim: rgba(255, 248, 240, 0.78);
-            --glass-bg: rgba(43, 4, 8, 0.75);
+            --glass-bg: rgba(4, 31, 20, 0.75);
             --glass-border: rgba(243, 206, 114, 0.4);
         }
 
@@ -82,7 +82,7 @@
             border-radius: 24px;
             background: var(--glass-bg);
             backdrop-filter: blur(12px);
-            box-shadow: 0 0 40px rgba(180, 20, 40, 0.4), inset 0 0 15px rgba(243, 206, 114, 0.15);
+            box-shadow: 0 0 40px rgba(10, 80, 50, 0.4), inset 0 0 15px rgba(243, 206, 114, 0.15);
             animation: pulseGlow 3s infinite;
             max-width: 380px;
             width: 90%;
@@ -102,7 +102,7 @@
             top: 20px;
             right: 20px;
             z-index: 100;
-            background: rgba(43, 4, 8, 0.85);
+            background: rgba(4, 31, 20, 0.85);
             border: 1px solid var(--gold);
             width: 50px;
             height: 50px;
@@ -155,7 +155,7 @@
             padding: 50px 35px;
             width: 100%;
             text-align: center;
-            box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.9), 0 0 50px rgba(120, 10, 20, 0.6);
+            box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.9), 0 0 50px rgba(10, 60, 40, 0.6);
             opacity: 0;
             transform: translateY(40px) rotateX(10deg);
             transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1), transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
@@ -214,7 +214,7 @@
             transform: translate(-50%, -50%);
             color: var(--gold);
             font-size: 12px;
-            background: #2b0408;
+            background: #041f14;
             padding: 0 8px;
         }
 
@@ -279,7 +279,7 @@
         }
 
         .time-block {
-            background: rgba(20, 2, 4, 0.7);
+            background: rgba(2, 18, 11, 0.7);
             padding: 12px 8px;
             border-radius: 14px;
             min-width: 70px;
@@ -330,7 +330,7 @@
         }
 
         .rsvp-input {
-            background: rgba(20, 2, 4, 0.8);
+            background: rgba(2, 18, 11, 0.8);
             border: 1px solid var(--glass-border);
             padding: 14px 18px;
             border-radius: 25px;
@@ -357,7 +357,7 @@
         .btn {
             display: inline-block;
             background: var(--gold-gradient);
-            color: #2b0408;
+            color: #041f14;
             padding: 14px 28px;
             border-radius: 30px;
             text-decoration: none;
@@ -493,7 +493,7 @@
             document.getElementById('guestNameInput').value = guestName;
         }
 
-        // Zarrachalar Animatsiyasi (Red-Gold Dust)
+        // Zarrachalar Animatsiyasi (Green-Gold Dust)
         const canvas = document.getElementById('particles-canvas');
         const ctx = canvas.getContext('2d');
 
@@ -513,7 +513,7 @@
                 speedY: -(Math.random() * 0.4 + 0.2),
                 speedX: (Math.random() - 0.5) * 0.3,
                 opacity: Math.random() * 0.7 + 0.2,
-                color: Math.random() > 0.4 ? '243, 206, 114' : '220, 50, 70'
+                color: Math.random() > 0.4 ? '243, 206, 114' : '46, 204, 113'
             });
         }
 
@@ -576,7 +576,7 @@
                 particleCount: 100,
                 spread: 70,
                 origin: { y: 0.6 },
-                colors: ['#f3ce72', '#ff4d6d', '#ffffff']
+                colors: ['#f3ce72', '#2ecc71', '#ffffff']
             });
 
             bgMusic.play().then(() => {
@@ -634,3 +634,4 @@ END:VCALENDAR`;
     </script>
 </body>
 </html>
+
